@@ -2,30 +2,42 @@
 
 ![BugOtter](assets/logo.png)
 
-Packaging only. This public repository is the Cursor Marketplace, LobeHub, and awesome-mcp listing for BugOtter. It does not contain the BugOtter application.
+Monitoring for indie shippers: uptime, analytics, revenue and errors for every app you ship, in one calm list. Your coding agent can see what broke and help fix it.
 
-Monitoring for indie shippers: uptime, analytics, revenue, and errors in one calm list — your coding agent can fix what breaks.
+This repository is packaging only. It is the plugin listing for ChatGPT, Codex, Claude, Cursor, Gemini, LobeHub and awesome-mcp. It does not contain the BugOtter application.
 
-This plugin is a connector. It points Cursor at BugOtter’s hosted MCP server.
+## What runs
 
-- MCP URL: https://bugotter.com/api/mcp (Streamable HTTP)
-- Docs: https://bugotter.com/docs/mcp
-- Privacy: https://bugotter.com/privacy
+Nothing runs on your machine. The plugin has no code, no scripts and no hooks. It holds:
+
+- `mcp.json` / `.mcp.json`: the address of BugOtter's hosted MCP server, `https://bugotter.com/api/mcp` (Streamable HTTP).
+- `skills/bugotter-triage`: one skill, "which of my apps need me today, then drill into the incident or error". It is plain instructions for the agent.
+- Manifests (`plugin.json`, `.claude-plugin/`, `.cursor-plugin/`, `lhm.plugin.json`) and the logo.
+
+## Where your data goes
+
+The plugin only talks to bugotter.com. Your agent sends tool calls to `https://bugotter.com/api/mcp`, and sign-in goes through `https://bugotter.com/api/auth`. No other server is called, and no API key or token is stored in this repository.
+
+- Privacy policy: https://bugotter.com/privacy
 - Terms: https://bugotter.com/terms
+- Security: https://bugotter.com/privacy#security
+- Docs: https://bugotter.com/docs/mcp
 - Support: hello@bugotter.com
 
-## Install
+## Sign-in
 
-Install this plugin from the Cursor Marketplace (once listed), or add the server by URL in Cursor as described at https://bugotter.com/docs/mcp.
+The first time your agent connects, you sign in to BugOtter in the browser (OAuth 2.1 with PKCE; the client registers itself). The connection is read-only unless you also allow changes on the consent screen, and you can limit it to some of your apps. You can disconnect any agent under Settings → Agent access.
 
-The first time Cursor connects, sign in to BugOtter when prompted (OAuth). The connection is read-only unless you also allow changes on the consent screen. You can limit it to some apps.
+A BugOtter account is required. Every plan includes MCP, and there's a 14-day free trial with no card. The plugin itself is free; BugOtter's plans are billed by BugOtter.
 
-A BugOtter account is required. Every plan includes MCP. A 14-day free trial of everything is available with no card. This plugin is free; BugOtter’s product plans are billed by BugOtter, not through the Cursor Marketplace.
-
-Optional: instead of OAuth, create an agent token under Settings → Agent access and send it as `Authorization: Bearer bo_…`. You do not need a token for the usual sign-in path.
+Optional, for clients without OAuth: create an agent token under Settings → Agent access and send it as `Authorization: Bearer bo_…`. The usual sign-in path doesn't need one.
 
 ## What it can do
 
-Read issues, errors, uptime, traffic, revenue, deploys, setup, plan and usage, alerts, connections, the status page, and more. With write permission: resolve or snooze issues, post status updates, add checks, and similar changes. Secrets never come back over MCP.
+Read issues, errors, uptime, traffic, revenue, deploys, setup, plan and usage, alerts, connections, the status page and more. With write permission, and only after you confirm each change: resolve or snooze issues, post status updates, add checks, and similar. Secrets never come back over MCP.
 
-Try: “Which of my apps need attention today?”
+Try: "Which of my apps need attention today?"
+
+## License
+
+MIT
