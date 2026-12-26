@@ -34,7 +34,7 @@ Optional, for clients without OAuth: create an agent token under Settings → Ag
 
 ## What it can do
 
-Read issues, errors, uptime, traffic, revenue, deploys, setup, plan and usage, alerts, connections, the status page and more. With write permission, and only after you confirm each change: resolve or snooze issues, post status updates, add checks, and similar. Secrets never come back over MCP.
+Read issues, errors, uptime, traffic, revenue, deploys, setup, plan and usage, alerts, connections, the status page and more. With write permission, and only after you confirm each change: resolve or snooze issues, post status updates, add checks, and similar. Payment keys, passwords and tokens never come back over MCP. With write access, your agent can read an app's own setup keys if you ask it to.
 
 Try: "Which of my apps need attention today?"
 
