@@ -1,0 +1,23 @@
+{
+  "name": "bugotter",
+  "version": "0.5.0",
+  "description": "Monitoring for indie shippers: uptime, analytics, revenue and errors for every app in one calm list. Your agent can see what broke and help fix it.",
+  "author": {
+    "name": "BugOtter",
+    "email": "hello@bugotter.com",
+    "url": "https://bugotter.com"
+  },
+  "homepage": "https://bugotter.com/docs/mcp",
+  "repository": "https://github.com/apwn/bugotter-mcp",
+  "license": "MIT",
+  "keywords": [
+    "monitoring",
+    "uptime",
+    "analytics",
+    "errors",
+    "revenue",
+    "incidents",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://bugotter.com/privacy"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bugotter": {
+      "type": "http",
+      "url": "https://bugotter.com/api/mcp"
+    }
+  }
+}
